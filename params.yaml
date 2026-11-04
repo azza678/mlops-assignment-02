@@ -1,0 +1,16 @@
+seed: 42
+
+training:
+  test_size: 0.2
+  cv_folds: 5
+
+models:
+  logistic_regression:
+    max_iter: 2500
+    class_weight: balanced
+    C: 1.0
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    class_weight: balanced
