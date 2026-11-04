@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    image: ${DOCKERHUB_USERNAME}/breast-cancer-triage-api:${IMAGE_TAG}
+    ports:
+      - "${HOST_PORT}:8000"
+    environment:
+      MODEL_VERSION: ${MODEL_VERSION}
+      DECISION_THRESHOLD: ${DECISION_THRESHOLD}
+      LOG_LEVEL: ${LOG_LEVEL}
+      REDIS_HOST: redis
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7.4.2-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:

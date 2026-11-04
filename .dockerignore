@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.dvc/cache/
+dvc-remote/
+
+data/*
+!data/raw/
+data/raw/*
+!data/raw/breast_cancer.csv
